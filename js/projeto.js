@@ -17,9 +17,6 @@ window.INF = window.INF || {};
   var FLOW_SPEED = 1;
   var DEFAULT_SLUG = 'motel-destino';
 
-  /* grão usado no hover da faixa "todos os projetos", por cima do gradiente */
-  var GRAIN = "url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22140%22 height=%22140%22%3E%3Cfilter id=%22g%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3CfeColorMatrix type=%22saturate%22 values=%220%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23g)%22 opacity=%221%22/%3E%3C/svg%3E')";
-
   function currentSlug() {
     var slug = DEFAULT_SLUG;
     try {
@@ -67,7 +64,7 @@ window.INF = window.INF || {};
 
     /* as setas só fazem sentido com mais de uma imagem */
     var multi = stills.length > 1;
-    var setas = document.querySelectorAll('.hero__arrow');
+    var setas = document.querySelectorAll('.setas__btn');
     for (var c = 0; c < setas.length; c++) setas[c].hidden = !multi;
 
     return stills;
@@ -91,32 +88,18 @@ window.INF = window.INF || {};
     this.apply();
   };
 
+  /* As setas são o mesmo par da listagem e se identificam por data-dir, e não
+     mais por uma classe de lado: elas moram juntas num canto, não mais uma em
+     cada borda da imagem. */
   Hero.prototype.bind = function () {
     var self = this;
-    var prev = document.querySelector('.hero__arrow--prev');
-    var next = document.querySelector('.hero__arrow--next');
-    if (prev) prev.addEventListener('click', function () { self.go(self.i - 1); });
-    if (next) next.addEventListener('click', function () { self.go(self.i + 1); });
+    var setas = document.querySelectorAll('.setas__btn');
+    for (var i = 0; i < setas.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () { self.go(self.i + (+b.dataset.dir)); });
+      })(setas[i]);
+    }
   };
-
-  /* --------------------------------------------------- faixa de retorno */
-
-  function bindBackBand() {
-    var band = document.querySelector('.back-band');
-    if (!band) return;
-    band.addEventListener('mouseenter', function () {
-      band.style.color = '#fff';
-      band.style.backgroundImage = GRAIN + ',var(--heat)';
-      band.style.backgroundSize = '150px 150px, cover';
-      band.style.backgroundRepeat = 'repeat, no-repeat';
-      band.style.backgroundPosition = 'center, center';
-      band.style.backgroundBlendMode = 'overlay';
-    });
-    band.addEventListener('mouseleave', function () {
-      band.style.color = '';
-      band.style.backgroundImage = 'none';
-    });
-  }
 
   document.addEventListener('DOMContentLoaded', function () {
     window.INF.initNav();
@@ -125,6 +108,6 @@ window.INF = window.INF || {};
     var film = window.INF.filmBySlug(currentSlug()) || window.INF.filmBySlug(DEFAULT_SLUG);
     var stills = render(film);
     new Hero(stills.length).bind();
-    bindBackBand();
+    window.INF.initSetas('.hero');
   });
 })();

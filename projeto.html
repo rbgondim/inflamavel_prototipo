@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/img/logo-white.png">
 <link rel="preload" href="assets/fonts/serial-b-700.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* Cor do load: rodízio entre as três, antes da primeira pintura.
+<script>/* Cor do load: rodízio entre as duas, antes da primeira pintura.
    Inline e no head de propósito — em arquivo à parte a página sairia na cor do
    css e trocaria na cara de quem está olhando. ?texto= força uma. Ver css/site.css */
 (function(){var p=new URLSearchParams(location.search),d=document.documentElement;
@@ -51,23 +51,29 @@ d.setAttribute("data-texto",t);})();</script>
       <div class="hero__slide"><img src="assets/img/motel-destino3.jpg" alt="Motel Destino"></div>
     </div>
 
-    <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Anterior">
-      <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
-        <polyline points="34,6 8,44 34,82" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
-      </svg>
-    </button>
-    <button class="hero__arrow hero__arrow--next" type="button" aria-label="Próximo">
-      <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
-        <polyline points="6,6 32,44 6,82" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
-      </svg>
-    </button>
+    <div class="hero__scrim"></div>
+
+    <!-- O título mora dentro do hero, em cima da foto, como na listagem. -->
+    <div class="hero__body">
+      <h1 class="hero__title" data-f="title">Motel Destino</h1>
+    </div>
 
   </section>
 
-  <!-- ======================= título ======================= -->
-  <section class="project-head">
-    <h1 class="project-head__title" data-f="title">Motel Destino</h1>
-  </section>
+  <!-- O par de setas anda de still. Fica fora do hero porque é fixo: o hero
+       sai da tela quando se desce para a sinopse, as setas não. -->
+  <div class="setas setas--dir">
+    <button class="setas__btn" data-dir="-1" type="button" aria-label="Imagem anterior">
+      <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
+        <polyline points="34,6 8,44 34,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      </svg>
+    </button>
+    <button class="setas__btn" data-dir="1" type="button" aria-label="Próxima imagem">
+      <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
+        <polyline points="6,6 32,44 6,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      </svg>
+    </button>
+  </div>
 
   <!-- ======================= sinopse + ficha ======================= -->
   <section class="project-body">
@@ -120,6 +126,7 @@ d.setAttribute("data-texto",t);})();</script>
           <a class="site-footer__link" href="#">Instagram</a>
           <a class="site-footer__link" href="#">Vimeo</a>
           <a class="site-footer__link" href="#">Contato</a>
+          <a class="site-footer__link" href="impressum.html">Impressum</a>
         </div>
       </div>
     </div>

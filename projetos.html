@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/img/logo-white.png">
 <link rel="preload" href="assets/fonts/serial-b-700.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>/* Cor do load: rodízio entre as três, antes da primeira pintura.
+<script>/* Cor do load: rodízio entre as duas, antes da primeira pintura.
    Inline e no head de propósito — em arquivo à parte a página sairia na cor do
    css e trocaria na cara de quem está olhando. ?texto= força uma. Ver css/site.css */
 (function(){var p=new URLSearchParams(location.search),d=document.documentElement;
@@ -52,7 +52,6 @@ d.setAttribute("data-texto",t);})();</script>
     <div class="film__scrim"></div>
     <div class="film__body">
       <div class="film__title">Motel Destino</div>
-      <div class="film__accent"></div>
       <div class="film__meta">
         <span>Longa</span><span class="dot-sep"></span>
         <span>2024</span><span class="dot-sep"></span>
@@ -67,7 +66,6 @@ d.setAttribute("data-texto",t);})();</script>
     <div class="film__scrim"></div>
     <div class="film__body">
       <div class="film__title">A Vida Invisível</div>
-      <div class="film__accent"></div>
       <div class="film__meta">
         <span>Longa</span><span class="dot-sep"></span>
         <span>2019</span><span class="dot-sep"></span>
@@ -82,7 +80,6 @@ d.setAttribute("data-texto",t);})();</script>
     <div class="film__scrim"></div>
     <div class="film__body">
       <div class="film__title">Praia do Futuro</div>
-      <div class="film__accent"></div>
       <div class="film__meta">
         <span>Longa</span><span class="dot-sep"></span>
         <span>2014</span><span class="dot-sep"></span>
@@ -97,7 +94,6 @@ d.setAttribute("data-texto",t);})();</script>
     <div class="film__scrim"></div>
     <div class="film__body">
       <div class="film__title">Viajo Porque Preciso, Volto Porque Te Amo</div>
-      <div class="film__accent"></div>
       <div class="film__meta">
         <span>Longa</span><span class="dot-sep"></span>
         <span>2009</span><span class="dot-sep"></span>
@@ -112,7 +108,6 @@ d.setAttribute("data-texto",t);})();</script>
     <div class="film__scrim"></div>
     <div class="film__body">
       <div class="film__title">O Céu de Suely</div>
-      <div class="film__accent"></div>
       <div class="film__meta">
         <span>Longa</span><span class="dot-sep"></span>
         <span>2006</span><span class="dot-sep"></span>
@@ -127,7 +122,6 @@ d.setAttribute("data-texto",t);})();</script>
     <div class="film__scrim"></div>
     <div class="film__body">
       <div class="film__title">Madame Satã</div>
-      <div class="film__accent"></div>
       <div class="film__meta">
         <span>Longa</span><span class="dot-sep"></span>
         <span>2002</span><span class="dot-sep"></span>
@@ -139,15 +133,16 @@ d.setAttribute("data-texto",t);})();</script>
 
 </main>
 
-<div class="films__nav">
-  <button class="films__arrow" data-dir="-1" type="button" aria-label="Filme anterior">
+<!-- O par vai para a esquerda porque o nome do filme foi para a direita. -->
+<div class="setas setas--esq">
+  <button class="setas__btn" data-dir="-1" type="button" aria-label="Filme anterior">
     <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
-      <polyline points="34,6 8,44 34,82" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      <polyline points="34,6 8,44 34,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
     </svg>
   </button>
-  <button class="films__arrow" data-dir="1" type="button" aria-label="Próximo filme">
+  <button class="setas__btn" data-dir="1" type="button" aria-label="Próximo filme">
     <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
-      <polyline points="6,6 32,44 6,82" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+      <polyline points="6,6 32,44 6,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
     </svg>
   </button>
 </div>
@@ -162,6 +157,7 @@ d.setAttribute("data-texto",t);})();</script>
         <a class="site-footer__link" href="#">Instagram</a>
         <a class="site-footer__link" href="#">Vimeo</a>
         <a class="site-footer__link" href="#">Contato</a>
+        <a class="site-footer__link" href="impressum.html">Impressum</a>
       </div>
     </div>
   </div>

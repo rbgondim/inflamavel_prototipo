@@ -62,10 +62,10 @@
      novembro, nas sedes da Info. É o único tamanho de título do site.
 
      Medido contra o logo e não arbitrado: a 1024 a caixa alta do INFLAMÁVEL
-     dá 46px; este valor põe a do título em 16px, pouco mais de um terço.
-     Antes dava 22px, e mesmo assim parecia grande ao lado da marca — é o
-     peso da Serial B, que ocupa mais do que mede. */
-  --fs-titulo-filme: clamp(20px, 2.25vw, 33px);
+     dá 50,7px, e este valor põe a do título em pouco menos de dois quintos
+     disso. Cresceu 21% em dezembro: o título passou a viver sempre em cima
+     da foto, e no tamanho anterior ele se dissolvia no still. */
+  --fs-titulo-filme: clamp(24px, 2.7vw, 40px);
 
   /* Texto corrido: um corpo e uma entrelinha para o site inteiro. Antes eram
      16px em quatro lugares e um clamp(20,2vw,28) no "quem somos", com
@@ -297,6 +297,50 @@ button { font: inherit; color: inherit; }
 }
 .lang__btn.is-on { color: var(--rosa); }
 .lang__sep { color: color-mix(in srgb, var(--rosa) 40%, transparent); }
+
+/* ---------- par de setas ----------
+   O mesmo par nas duas páginas: na listagem anda de filme, na página do filme
+   anda de still. Era o único jeito de passar que o cliente reconheceu como
+   seta — a versão de antes, duas pontas em bordas opostas da imagem, lia-se
+   como moldura.
+
+   Fixo, e não ancorado no conteúdo. Na listagem o trilho rola na horizontal e
+   levaria as setas junto com os filmes; na página do filme o hero sai da tela
+   quando se desce para a sinopse. Fixas, elas acompanham o scroll e continuam
+   ao alcance em qualquer altura da página — antes se apagavam ao chegar no
+   rodapé, e sumir é o contrário de acompanhar.
+
+   Lados diferentes nas duas páginas, de propósito: na listagem o nome do filme
+   foi para a direita, então o par vai para a esquerda; na página do filme o
+   título fica sobre a foto e o par volta para a direita. O que manda é não
+   dividir o canto com o texto.
+
+   O recuo de 14px no left/right desconta o padding do próprio botão, para que
+   a tinta da seta caia na mesma calha do resto da página e não 14px adentro. */
+.setas {
+  position: fixed;
+  bottom: clamp(20px, 3.5vh, 40px);
+  z-index: 25;
+  display: flex;
+  gap: 2px;
+  transition: opacity .35s ease;
+}
+/* somem quando o que elas comandam sai de vista. Ver INF.initSetas. */
+.setas.is-off { opacity: 0; pointer-events: none; }
+.setas--esq { left: calc(var(--pad-x) - 14px); }
+.setas--dir { right: calc(var(--pad-x) - 14px); }
+.setas__btn {
+  background: none; border: none; padding: 10px 14px; cursor: pointer;
+  color: color-mix(in srgb, var(--rosa) 70%, transparent);
+  transition: color .3s;
+}
+/* 24px de largura e traço 4 no viewBox de 40: a seta antiga tinha 15px e
+   traço 1,5, o que dava 0,6px de tinta na tela — some em cima de qualquer
+   still com textura. */
+.setas__btn svg { width: clamp(19px, 2vw, 24px); height: auto; display: block; }
+.setas__btn:hover { color: var(--rosa); }
+.setas__btn[disabled] { opacity: .25; cursor: default; }
+.setas__btn[hidden] { display: none; }
 
 /* ---------- menu (overlay) ---------- */
 .menu {
@@ -582,29 +626,6 @@ button { font: inherit; color: inherit; }
 }
 .films::-webkit-scrollbar { display: none; }
 
-/* Fixas, e não dentro do trilho: o trilho rola na horizontal, e qualquer
-   coisa ancorada nele andaria junto com os filmes. Somem quando a página
-   desce para o rodapé, onde não há mais o que percorrer. */
-.films__nav {
-  position: fixed;
-  right: var(--pad-x);
-  bottom: clamp(20px, 3.5vh, 40px);
-  z-index: 25;
-  display: flex;
-  gap: 2px;
-  transition: opacity .35s ease;
-}
-.films__nav.is-off { opacity: 0; pointer-events: none; }
-.films__arrow {
-  pointer-events: auto;
-  background: none; border: none; padding: 10px 14px; cursor: pointer;
-  color: color-mix(in srgb, var(--rosa) 70%, transparent);
-  transition: color .3s, transform .3s;
-}
-.films__arrow svg { width: 15px; height: auto; display: block; }
-.films__arrow:hover { color: var(--rosa); }
-.films__arrow[disabled] { opacity: .25; cursor: default; }
-
 .film {
   position: relative;
   display: block;
@@ -638,6 +659,10 @@ button { font: inherit; color: inherit; }
   position: absolute;
   left: var(--pad-x); right: var(--pad-x);
   bottom: clamp(34px, 6vh, 72px);
+  /* À direita porque o logo mora no alto à esquerda: no mesmo eixo os dois
+     brigavam pela mesma leitura, e em cantos opostos a página se arruma
+     sozinha. O par de setas foi para o outro lado pelo mesmo motivo. */
+  text-align: right;
 }
 .film__meta {
   font-size: 11px; font-weight: 600; letter-spacing: var(--track-alta);
@@ -646,6 +671,7 @@ button { font: inherit; color: inherit; }
      34px de respiro entre os dois os liam como dois blocos separados. */
   margin-top: 9px;
   display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  justify-content: flex-end;
 }
 .film__title {
   font-family: var(--font-display);
@@ -656,15 +682,10 @@ button { font: inherit; color: inherit; }
   letter-spacing: -.01em;
   text-wrap: balance;
 }
-/* a barra de acento recebe, via JS, um gradiente amostrado da própria imagem */
-.film__accent {
-  height: 2px;
-  width: 0;
-  margin-top: 10px;
-  background: linear-gradient(90deg, var(--heat-1), var(--heat-2), var(--heat-3), var(--heat-4), var(--heat-5));
-  transition: width .6s var(--ease-reveal);
-}
-.film.is-active .film__accent { width: clamp(70px, 9vw, 150px); }
+/* A barra de acento saiu em dezembro. Era uma régua de 2px sob o nome, pintada
+   com cinco cores amostradas do próprio still — bonita de perto e sem função
+   de longe, num card que já tem nome, ficha e a imagem inteira dizendo de que
+   filme se trata. Saiu junto o amostrador de cores em js/projetos.js. */
 
 
 /* =========================================================================
@@ -692,38 +713,26 @@ button { font: inherit; color: inherit; }
 .hero__slide { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
 .hero__slide img { width: 100%; height: 100%; object-fit: cover; }
 
-.hero__arrow {
+/* O mesmo véu do card da listagem: escurece embaixo para o título pegar e no
+   topo para o header, que é transparente e flutua por cima da foto. */
+.hero__scrim {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(to top, rgba(8, 8, 12, .86) 0%, rgba(8, 8, 12, .12) 45%, rgba(8, 8, 12, .34) 100%);
+  pointer-events: none;
+}
+
+/* O título do filme vivia numa faixa preta abaixo da imagem, numa seção só
+   dele. Agora fica sobre a foto, como na listagem — é a mesma informação no
+   mesmo lugar nas duas telas, e a sinopse subiu para o espaço que a faixa
+   deixou. À esquerda, não à direita: aqui cada filme traz um still diferente,
+   e o canto que sempre funciona é o que o véu escurece mais. */
+.hero__body {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  background: none; border: none;
-  color: color-mix(in srgb, var(--rosa) 90%, transparent);
-  cursor: pointer;
-  padding: 14px;
-  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .5));
-  transition: color .35s ease, transform .35s ease;
+  left: var(--pad-x); right: var(--pad-x);
+  bottom: clamp(34px, 6vh, 72px);
+  z-index: 3;
 }
-.hero__arrow svg { width: clamp(26px, 2.6vw, 40px); height: auto; }
-.hero__arrow--prev { left: clamp(14px, 2.5vw, 44px); }
-.hero__arrow--next { right: clamp(14px, 2.5vw, 44px); }
-.hero__arrow--prev:hover { color: var(--rosa); transform: translateY(-50%) translateX(-5px); }
-.hero__arrow--next:hover { color: var(--rosa); transform: translateY(-50%) translateX(5px); }
-
-/* filmes com um still só não têm setas. Precisa ser explícito: a regra do
-   navegador para [hidden] perde para o display da classe acima. */
-.hero__arrow[hidden] { display: none; }
-
-.project-head {
-  padding: clamp(40px, 6vh, 80px) var(--pad-x) clamp(20px, 3vh, 36px);
-}
-.project-head__meta {
-  font-size: 11px; font-weight: 600; letter-spacing: var(--track-alta); text-transform: uppercase;
-  color: color-mix(in srgb, var(--rosa) 72%, transparent);
-  margin-bottom: 9px;
-  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
-}
-.project-head__title {
+.hero__title {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: var(--lh-titulo);
@@ -731,12 +740,15 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
   letter-spacing: -.01em;
   text-wrap: balance;
+  max-width: 18ch;
 }
 .project-body {
   display: flex;
   flex-wrap: wrap;
   gap: clamp(40px, 7vw, 110px);
-  padding: clamp(48px, 8vh, 104px) var(--pad-x);
+  /* menos respiro em cima do que embaixo: o título saiu daqui e foi para
+     dentro da foto, então este bloco encosta no hero */
+  padding: clamp(34px, 5vh, 64px) var(--pad-x) clamp(48px, 8vh, 104px);
 }
 .project-body__main { flex: 1 1 420px; min-width: min(100%, 420px); }
 .project-body__side {
@@ -747,7 +759,8 @@ button { font: inherit; color: inherit; }
 .project-body__text {
   font-size: var(--fs-texto);
   line-height: var(--lh-texto);
-  color: color-mix(in srgb, var(--rosa) 90%, transparent);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--rosa) 95%, transparent);
   max-width: 56ch;
 }
 .project-body__block {
@@ -759,18 +772,18 @@ button { font: inherit; color: inherit; }
 
 .spec { display: flex; flex-direction: column; gap: 6px; }
 .spec .label { margin-bottom: 0; }
-.spec__value { font-size: var(--fs-texto); line-height: var(--lh-texto); color: var(--rosa); }
+.spec__value { font-size: var(--fs-texto); line-height: var(--lh-texto); font-weight: 500; color: var(--rosa); }
 .spec-row { display: flex; gap: 36px; flex-wrap: wrap; }
 
 /* =========================================================================
    INFO
    ========================================================================= */
 
-/* Sobrou só a assinatura à direita: o "Fortaleza / Berlim" que ocupava a
-   esquerda saiu, porque as duas cidades já aparecem logo abaixo como seletor
-   do impressum — e ali elas fazem alguma coisa. */
+/* Sobrou só a assinatura: o "Fortaleza / Berlim" que ocupava a esquerda saiu
+   junto com o impressum, que virou página. E ela desceu da direita para a
+   esquerda, porque a página inteira passou a ler de uma margem só. */
 .info-head {
-  display: flex; align-items: baseline; justify-content: flex-end;
+  display: flex; align-items: baseline; justify-content: flex-start;
   gap: 20px;
   padding: calc(var(--header-h) + clamp(24px, 4vh, 56px)) var(--pad-x) clamp(24px, 3vh, 40px);
 }
@@ -781,25 +794,33 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
+/* Era um flex de duas colunas: rótulo da seção à esquerda, conteúdo à
+   direita. A coluna de rótulos saiu inteira — QUEM SOMOS, O QUE FIZEMOS,
+   MARCOS, FUNDADORES —, porque cada um deles nomeava o óbvio e, somados,
+   formavam uma régua vertical que empurrava todo o conteúdo para o meio da
+   tela. Sem eles o texto encosta na mesma margem do logo, e o que separa uma
+   seção da outra é o respiro de --pad-section. */
 .info-section {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gap-section);
   padding: var(--pad-section) var(--pad-x);
 }
-.info-section__label { flex: 0 0 auto; min-width: 160px; }
-.info-section__body { flex: 1 1 480px; display: flex; flex-direction: column; }
+/* A medida existe porque a coluna de rótulos sumiu: ela segurava a largura
+   do conteúdo sem pedir licença. Sem ela, a filmografia esticava de margem a
+   margem e o tipo do filme ia parar do outro lado da tela, longe do nome a
+   que pertence. */
+.info-section__body { display: flex; flex-direction: column; max-width: 78ch; }
 .info-section__body--prose { max-width: 60ch; gap: 22px; }
 .info-section__body--founders { gap: clamp(40px, 6vh, 72px); }
 
 .lede {
   font-size: var(--fs-texto);
   line-height: var(--lh-texto);
-  /* era 300 porque o corpo era 20–28px; a 16px esse peso fica anêmico */
-  font-weight: 400;
-  color: color-mix(in srgb, var(--rosa) 95%, transparent);
+  /* Era 300 quando o corpo tinha 20–28px. A 16px, 300 some e 400 ainda lia
+     como rascunho ao lado do resto do site; 500 é o peso em que o texto
+     corrido pesa o mesmo que a ficha de um filme. */
+  font-weight: 500;
+  color: var(--rosa);
 }
-.lede--dim { color: color-mix(in srgb, var(--rosa) 72%, transparent); }
+.lede--dim { color: color-mix(in srgb, var(--rosa) 88%, transparent); }
 
 /* sem a divisória, o que separa uma entrada da outra é só o respiro */
 .row {
@@ -825,7 +846,7 @@ button { font: inherit; color: inherit; }
 
 .row--marco { max-width: 70ch; }
 .row--marco .row__year { font-size: var(--fs-texto); color: var(--rosa); }
-.row--marco .row__text { flex: 1 1 auto; font-size: var(--fs-texto); line-height: var(--lh-texto); color: color-mix(in srgb, var(--rosa) 85%, transparent); }
+.row--marco .row__text { flex: 1 1 auto; font-size: var(--fs-texto); line-height: var(--lh-texto); font-weight: 500; color: color-mix(in srgb, var(--rosa) 95%, transparent); }
 
 .founder { max-width: 60ch; }
 .founder__name { font-size: var(--fs-texto); font-weight: 600; }
@@ -834,17 +855,27 @@ button { font: inherit; color: inherit; }
   font-size: 12px; letter-spacing: var(--track-alta); text-transform: uppercase;
   color: color-mix(in srgb, var(--rosa) 55%, transparent);
 }
-.founder__bio { font-size: var(--fs-texto); line-height: var(--lh-texto); color: color-mix(in srgb, var(--rosa) 82%, transparent); }
+.founder__bio { font-size: var(--fs-texto); line-height: var(--lh-texto); font-weight: 500; color: color-mix(in srgb, var(--rosa) 92%, transparent); }
 
-.info-footer { padding: var(--pad-section) var(--pad-x) 44px; }
-.info-footer__grid { display: flex; flex-wrap: wrap; gap: var(--gap-section); }
+/* =========================================================================
+   IMPRESSUM
+
+   Era o rodapé da Info. Virou página em dezembro: dado cadastral não é sobre
+   quem a produtora é, e ocupava o fim da página sobre quem a produtora é.
+   No rodapé ele entra logo abaixo de Contato, que é a vizinhança certa.
+   ========================================================================= */
+.impressum-page {
+  padding: calc(var(--header-h) + clamp(24px, 4vh, 56px)) var(--pad-x) var(--pad-section);
+  max-width: 900px;
+}
 
 /* Seletor de sede do impressum.
 
-   FORTALEZA e BERLIM eram duas coisas na página: um título decorativo no topo
+   FORTALEZA e BERLIM eram duas coisas na Info: um título decorativo no topo
    e este seletor, em 13px, lá embaixo. O título saiu e o seletor herdou o
    tamanho dele — são as mesmas duas palavras, e só uma das duas versões
-   fazia alguma coisa quando clicada.
+   fazia alguma coisa quando clicada. Agora é a única coisa no topo da página,
+   e é por ele que se escolhe qual registro se está lendo.
 
    Continua a lógica visual do PT / ENG / GER: o ativo em cheio, o inativo
    esmaecido, barra no meio. O que mudou é a escala. */
@@ -892,13 +923,7 @@ button { font: inherit; color: inherit; }
   font-size: 12px; letter-spacing: var(--track-alta); text-transform: uppercase;
   color: color-mix(in srgb, var(--rosa) 50%, transparent);
 }
-.impressum-row__value { flex: 1 1 300px; font-size: var(--fs-texto); color: color-mix(in srgb, var(--rosa) 90%, transparent); }
-
-/* O info tinha um rodapé próprio — linha de links em vez de coluna, outro
-   corpo de letra, outra linha legal. Agora usa o mesmo das outras três; só o
-   respiro depois do impressum é local, porque ali não há o padding do
-   .site-footer para abrir o espaço. */
-.info-footer .site-footer__top { margin-top: clamp(48px, 7vh, 90px); }
+.impressum-row__value { flex: 1 1 300px; font-size: var(--fs-texto); font-weight: 500; color: color-mix(in srgb, var(--rosa) 95%, transparent); }
 
 /* =========================================================================
    RESPONSIVO
@@ -916,7 +941,6 @@ button { font: inherit; color: inherit; }
 
   .info-head { flex-direction: column; align-items: flex-start; }
   .info-head__right { white-space: normal; flex-wrap: wrap; gap: 14px; }
-  .info-section__label { min-width: 0; flex: 1 1 100%; }
 
   .row { flex-wrap: wrap; }
   .row__type { text-align: left; width: 100%; }
@@ -925,9 +949,15 @@ button { font: inherit; color: inherit; }
 
   .site-footer__top { gap: 28px 36px; }
 
+  /* no celular o par não divide a base com o texto do card: ele desce para o
+     canto e o .film__body sobe o bastante para não encostar nele */
+  .film__body { bottom: clamp(74px, 12vh, 110px); }
+  .hero__body { bottom: clamp(74px, 12vh, 110px); }
+  .hero__title { max-width: none; }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-  .carousel__track, .hero__track, .film__img, .film__accent { transition-duration: .01ms !important; }
+  .carousel__track, .hero__track, .film__img { transition-duration: .01ms !important; }
 }

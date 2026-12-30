@@ -85,6 +85,60 @@ window.INF = window.INF || {};
     }
   }
 
+  /* O par de setas é fixo e acompanha o scroll — é o que se pediu, e é o que
+     faz sentido: na listagem o trilho rola na horizontal, na página do filme o
+     hero sai da tela, e nos dois casos a seta precisa continuar ao alcance
+     enquanto houver o que percorrer.
+
+     Duas coisas a dispensam, e as duas são observadas em vez de calculadas.
+
+     A primeira é o alvo: o trilho de filmes numa página, o hero na outra.
+     Quando ele sai de vista as setas comandam algo que ninguém está vendo, e
+     no celular ainda pousam em cima da sinopse. Some a um quarto de alvo
+     visível, não antes.
+
+     A segunda é o rodapé, por um motivo puramente físico: ele ocupa o mesmo
+     canto de baixo que elas. Na listagem o trilho tem a altura da tela e
+     continua mais da metade visível quando o rodapé já subiu — só o alvo não
+     bastaria ali.
+
+     A conta anterior era por altura rolada (40% da tela) e apagava as setas
+     cedo demais, com tudo ainda à vista.
+
+     Sem IntersectionObserver as setas simplesmente ficam, que é o pior caso
+     aceitável — nunca o contrário, setas que somem sem motivo. */
+  window.INF.initSetas = function (seletorAlvo) {
+    var setas = document.querySelector('.setas');
+    if (!setas || !window.IntersectionObserver) return;
+
+    var alvo = document.querySelector(seletorAlvo);
+    var rodape = document.querySelector('.site-footer');
+    var alvoFora = false, rodapeAVista = false;
+
+    function aplicar() {
+      setas.classList.toggle('is-off', alvoFora || rodapeAVista);
+    }
+
+    if (alvo) {
+      new IntersectionObserver(function (e) {
+        alvoFora = e[0].intersectionRatio < 0.25;
+        aplicar();
+      }, { threshold: [0, 0.25, 0.5] }).observe(alvo);
+    }
+
+    /* A margem negativa não é folga de gosto: na listagem o trilho tem a
+       altura exata da tela, então no topo da página o topo do rodapé coincide
+       com a borda de baixo do viewport, e um retângulo de interseção de altura
+       zero já conta como visível. Sem ela as setas nasciam apagadas. 120px é
+       pouco mais do que a altura que o próprio par ocupa. */
+    if (rodape) {
+      new IntersectionObserver(function (e) {
+        rodapeAVista = e[0].isIntersecting;
+        aplicar();
+      }, { threshold: 0, rootMargin: '0px 0px -120px 0px' }).observe(rodape);
+    }
+  };
+
   /* Mantém a variável --heat viva, que é o que os hovers do menu e da navegação
      consomem. Cada página chama isto com a própria velocidade de fluxo. */
   window.INF.initChrome = function (flowSpeed) {
