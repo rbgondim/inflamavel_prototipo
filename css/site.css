@@ -770,10 +770,14 @@ button { font: inherit; color: inherit; }
   padding: clamp(34px, 5vh, 64px) var(--pad-x) clamp(48px, 8vh, 104px);
 }
 .project-body__main { flex: 1 1 420px; min-width: min(100%, 420px); }
+/* Alinhada à direita, como os links do rodapé e pelo mesmo motivo: é a última
+   coluna da página e termina na margem. Alinhada à esquerda, cada valor
+   acabava num lugar diferente e a coluna não tinha borda de fora. */
 .project-body__side {
   flex: 0 1 360px;
   min-width: min(100%, 300px);
   display: flex; flex-direction: column; gap: 24px;
+  text-align: right;
 }
 .project-body__text {
   font-size: var(--fs-texto);
@@ -792,7 +796,9 @@ button { font: inherit; color: inherit; }
 .spec { display: flex; flex-direction: column; gap: 6px; }
 .spec .label { margin-bottom: 0; }
 .spec__value { font-size: var(--fs-texto); line-height: var(--lh-texto); font-weight: 500; color: var(--rosa); }
-.spec-row { display: flex; gap: 36px; flex-wrap: wrap; }
+/* o par Ano / Duração também encosta na direita: alinhar o texto dentro de
+   cada um sem mover o conjunto deixaria a linha começando no meio do nada */
+.spec-row { display: flex; gap: 36px; flex-wrap: wrap; justify-content: flex-end; }
 
 /* =========================================================================
    INFO
