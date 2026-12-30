@@ -107,7 +107,10 @@ window.INF = window.INF || {};
 
     var film = window.INF.filmBySlug(currentSlug()) || window.INF.filmBySlug(DEFAULT_SLUG);
     var stills = render(film);
+    /* Sem INF.initSetas aqui: nesta página o par mora dentro do hero e some
+       recortado junto com a foto. Observar o hero chegaria a apagá-lo quando
+       ainda estivesse à vista — ao rolar, quem sai primeiro é o topo da
+       imagem, e as setas moram embaixo. */
     new Hero(stills.length).bind();
-    window.INF.initSetas('.hero');
   });
 })();

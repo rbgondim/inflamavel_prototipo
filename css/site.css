@@ -319,7 +319,9 @@ button { font: inherit; color: inherit; }
    a tinta da seta caia na mesma calha do resto da página e não 14px adentro. */
 .setas {
   position: fixed;
-  bottom: clamp(20px, 3.5vh, 40px);
+  /* a mesma linha de piso do .film__body e do .hero__title: o par e o nome do
+     filme são as duas pontas da mesma linha, uma em cada margem */
+  bottom: clamp(34px, 6vh, 72px);
   z-index: 25;
   display: flex;
   gap: 2px;
@@ -329,6 +331,19 @@ button { font: inherit; color: inherit; }
 .setas.is-off { opacity: 0; pointer-events: none; }
 .setas--esq { left: calc(var(--pad-x) - 14px); }
 .setas--dir { right: calc(var(--pad-x) - 14px); }
+
+/* Na página do filme o par vive dentro do hero, não preso ao pé da janela.
+   Na listagem os dois lugares são o mesmo — o card tem a altura exata da tela
+   —, mas aqui a foto ocupa 84vh e o resto da janela já é o preto da sinopse,
+   onde as setas pousavam sem nada a ver com a imagem que comandam.
+
+   Mesma linha de piso do título, do lado oposto a ele. Como o hero recorta o
+   que transborda, elas somem junto com a foto ao rolar, sem precisar de
+   ninguém apagando nada. */
+.setas--na-foto {
+  position: absolute;
+  z-index: 4;
+}
 .setas__btn {
   background: none; border: none; padding: 10px 14px; cursor: pointer;
   color: color-mix(in srgb, var(--rosa) 70%, transparent);
@@ -432,7 +447,11 @@ button { font: inherit; color: inherit; }
   align-items: flex-end;
 }
 .site-footer__cols { display: flex; gap: clamp(48px, 8vw, 120px); flex-wrap: wrap; }
-.site-footer__col { display: flex; flex-direction: column; gap: 14px; }
+/* Alinhada à direita, e não só encostada nela: a coluna é a última coisa do
+   rodapé, então a borda que ela compartilha com a margem da página é a de
+   fora. Com os links alinhados à esquerda, cada um terminava num lugar e a
+   coluna não tinha borda nenhuma. */
+.site-footer__col { display: flex; flex-direction: column; gap: 14px; text-align: right; }
 .site-footer__col .label { margin-bottom: 4px; }
 
 .site-footer__link {
@@ -948,11 +967,22 @@ button { font: inherit; color: inherit; }
   .impressum-row__label { flex: 1 1 100%; }
 
   .site-footer__top { gap: 28px 36px; }
+  /* empilhado, a coluna de links encolhia para a largura do texto e encostava
+     na esquerda — alinhada à direita dentro de uma caixa estreita, ela ficava
+     boiando no meio da tela. Aqui a caixa vai até a margem, que é onde o
+     alinhamento à direita tem o que alcançar. */
+  .site-footer__cols { width: 100%; }
+  .site-footer__col { flex: 1 1 auto; }
 
-  /* no celular o par não divide a base com o texto do card: ele desce para o
-     canto e o .film__body sobe o bastante para não encostar nele */
-  .film__body { bottom: clamp(74px, 12vh, 110px); }
-  .hero__body { bottom: clamp(74px, 12vh, 110px); }
+  /* No desktop o par e o nome do filme dividem a mesma linha de piso, cada um
+     numa margem. No celular não cabem: a ficha quebra em três linhas e toma a
+     largura inteira. Aqui o par desce para o rodapé do card e o texto sobe o
+     suficiente para passar por cima dele. */
+  .setas { bottom: clamp(16px, 2.5vh, 24px); }
+  .film__body { bottom: clamp(84px, 11vh, 104px); }
+
+  /* o título solta a medida: a tela já é mais estreita do que as 18 letras
+     que ela segurava */
   .hero__title { max-width: none; }
 
 }

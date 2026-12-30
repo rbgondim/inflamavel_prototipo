@@ -58,22 +58,22 @@ d.setAttribute("data-texto",t);})();</script>
       <h1 class="hero__title" data-f="title">Motel Destino</h1>
     </div>
 
-  </section>
+    <!-- Dentro do hero, e não preso ao pé da janela: a janela é mais alta que
+         a foto, e lá embaixo já começa o preto da sinopse. -->
+    <div class="setas setas--dir setas--na-foto">
+      <button class="setas__btn" data-dir="-1" type="button" aria-label="Imagem anterior">
+        <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
+          <polyline points="34,6 8,44 34,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+      </button>
+      <button class="setas__btn" data-dir="1" type="button" aria-label="Próxima imagem">
+        <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
+          <polyline points="6,6 32,44 6,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+      </button>
+    </div>
 
-  <!-- O par de setas anda de still. Fica fora do hero porque é fixo: o hero
-       sai da tela quando se desce para a sinopse, as setas não. -->
-  <div class="setas setas--dir">
-    <button class="setas__btn" data-dir="-1" type="button" aria-label="Imagem anterior">
-      <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
-        <polyline points="34,6 8,44 34,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
-      </svg>
-    </button>
-    <button class="setas__btn" data-dir="1" type="button" aria-label="Próxima imagem">
-      <svg viewBox="0 0 40 88" fill="none" aria-hidden="true">
-        <polyline points="6,6 32,44 6,82" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
-      </svg>
-    </button>
-  </div>
+  </section>
 
   <!-- ======================= sinopse + ficha ======================= -->
   <section class="project-body">
